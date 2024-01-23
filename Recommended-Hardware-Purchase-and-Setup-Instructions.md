@@ -8,7 +8,13 @@ For a simple and proven platform on which to run this package you will need an R
     - [Digikey C008](https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/C008/12088545) (Never mind the image Digikey displays, see the datasheet)
     - [Mouser C008](https://www.mouser.com/ProductDetail/M5Stack/C008?qs=sGAEpiMZZMuqBwn8WqcFUj1SFkunHY10TJ3jnDGC7E4NSjPubczP2Q%3D%3D)
 
-- One cable: [digikey](https://www.digikey.com/en/products/detail/assmann-wsw-components/AT-S-26-6-4-S-7-OE/1972674) or [mouser](https://www.mouser.com/ProductDetail/Bel/BC-64SS007F?qs=wnTfsH77Xs4cyAAV7TLsUQ%3D%3D), or any other similar RJ11/12 cable as long as it is 6P/6C or 6P/4C (we only need 3 wires for this but the 6 wire version is fine too)
+- One cable: [digikey](https://www.digikey.com/en/products/detail/bel-inc/BC-64SS007F/11193850) or [mouser](https://www.mouser.com/ProductDetail/Bel/BC-64SS007F?qs=wnTfsH77Xs4cyAAV7TLsUQ%3D%3D), or any other similar RJ11/12 cable as long as it is 6P/6C or 6P/4C (we only need 3 wires for this but the 6 wire version is fine too).
+
+- Complete alternative parts lists for connecting via Grove connectors on Atom: [Digikey parts list](https://www.digikey.com/short/zq4m0c4b) and [Mouser parts list](
+https://www.mouser.com/ProjectManager/ProjectDetail.aspx?AccessID=7213ffc506). *Note: set substitutions to tx_pin: GPIO26 and rx_pin: GPIO32 for this connection to the Atom Lite via the Grove port.*
+  - M5Stack U094 Isolated RS485 UNIT w/ Grove connector and 120 Ohm resistor.  U034 is non-isolated version.
+  - M5Stack Atom Lite ESP32 C008
+  - 6P4C data cable (pin-out coloring is the same on each end).  Note this is different from a typical telephone cable that has different colors on different ends. 
 
 You can also use many other ESP32 or ESP8266 development boards with the required RS485 converter - the above is just an easy pre-wired setup that only requires you to cut, strip, and attach 3 wires to the screw terminal with no soldering required. See [these schematics](https://github.com/esphome-econet/esphome-econet/wiki/Schematics) how to DIY wire an ESP32 or ESP8266 with an RS485-TTL module.
 
@@ -18,21 +24,21 @@ Three wires from a RJ11/12 cable attach via screw terminals to the RS485 interfa
 
 ### Hardware Installation
 
-Cut the connector off one one end of the RJ11/12 cable, then strip and connect the wires to the RS485 device's screw terminals. Pin 3 to B, Pin 4 to A, and Pin 5 to GND.  A and B are for data communication, and G is ground. 12V is left empty.
+Select a plug on the 6p4c RJ11 cable that matches colors shown in the photo below.  Cut the connector off *the other end*  of the RJ11/12 cable, then strip and connect the wires to the RS485 device's screw terminals. Pin 3 (green) to B, Pin 4 (red) to A, and Pin 5 (black) to GND.  A and B are for data communication, and G is ground. 12V is left empty.
 
-*NOTE: Wire colors can vary from cable to cable. Ensure you are matching the pins as shown in the diagram below regardless of cable color, i.e. Pin 3 to B, Pin 4 to A, Pin 5 to G.*
+*NOTE: Standard telephone cables reverse wire position (wire color) orders from one end to the other. If you are using a telephone cable, ensure the colors of the plug going into the equipment match below.  If they are reversed, reverse the ordering below.*
 
 ```text
     6P4C RJ11/RJ12 male connector end view   
     
-               +---------+
-            1  ---       |
-            2  ---       +--+      
-        B   3  ---          |     
-        A   4  ---          |        
-       GND  5  ---       +--+
-            6  ---       |
-               +---------+
+                      +---------+
+            1         ---       |
+   (unused) 2 (yellow)---       +--+ 
+        B   3 (green) ---          |     
+        A   4 (red)   ---          |        
+       GND  5 (black) ---       +--+
+            6         ---       |
+                      +---------+
 ```
 
 This picture shows a correctly wired setup. While wire colors can vary, this images shows the most common color layout reported by users (Green -> B, Red -> A, Black -> GND):
