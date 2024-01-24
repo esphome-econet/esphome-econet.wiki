@@ -10,12 +10,6 @@ For a simple and proven platform on which to run this package you will need an R
 
 - One cable: [digikey](https://www.digikey.com/en/products/detail/bel-inc/BC-64SS007F/11193850) or [mouser](https://www.mouser.com/ProductDetail/Bel/BC-64SS007F?qs=wnTfsH77Xs4cyAAV7TLsUQ%3D%3D), or any other similar RJ11/12 cable as long as it is 6P/6C or 6P/4C (we only need 3 wires for this but the 6 wire version is fine too).
 
-- Complete alternative parts lists for connecting via Grove connectors on Atom: [Digikey parts list](https://www.digikey.com/short/zq4m0c4b) and [Mouser parts list](
-https://www.mouser.com/ProjectManager/ProjectDetail.aspx?AccessID=7213ffc506). *Note: set substitutions to tx_pin: GPIO26 and rx_pin: GPIO32 for this connection to the Atom Lite via the Grove port.*
-  - M5Stack U094 Isolated RS485 UNIT w/ Grove connector and 120 Ohm resistor.  U034 is non-isolated version.
-  - M5Stack Atom Lite ESP32 C008
-  - 6P4C data cable (pin-out coloring is the same on each end).  Note this is different from a typical telephone cable that has different colors on different ends. 
-
 You can also use many other ESP32 or ESP8266 development boards with the required RS485 converter - the above is just an easy pre-wired setup that only requires you to cut, strip, and attach 3 wires to the screw terminal with no soldering required. See [these schematics](https://github.com/esphome-econet/esphome-econet/wiki/Schematics) how to DIY wire an ESP32 or ESP8266 with an RS485-TTL module.
 
 ### Installation Overview
