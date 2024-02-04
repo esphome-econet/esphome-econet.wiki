@@ -1,16 +1,18 @@
 ## Suggested Hardware Setup
 
-For a simple and proven platform on which to run this package you will need an RS485 interface and an ESP32 board. These are available as follows:
+To run this package you will need an RS485 interface, an ESP32 microcontroller board, and an RJ11/12 cable. While there are many options, the project has been largely developed and tested using units from M5stack. These can be purchased directly from M5Stack's store, or from popular sites like DigiKey and Mouser.
 
-- One M5Stack ATOM RS485 K045 Kit: [mouser](https://www.mouser.com/ProductDetail/M5Stack/K045?qs=81r%252BiQLm7BQ2ho0A5VkoNw%3D%3D) has them while stock is available. M5Stack has discontinued the combined K045 Package.
-- Or, the same thing, but ordered as two separate parts: The M5Stack *A131 RS485 Base* [M5Stack A131](https://shop.m5stack.com/products/atomic-rs485-base) and the M5Stack *C008 Atom Lite* [M5Stack C008](https://shop.m5stack.com/products/atom-lite-esp32-development-kit?variant=32259605200986).
-  - Both Digikey and Mouser have the Atom. The RS485 Base is not available from either vendor as of this update.
-    - [Digikey C008](https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/C008/12088545) (Never mind the image Digikey displays, see the datasheet)
-    - [Mouser C008](https://www.mouser.com/ProductDetail/M5Stack/C008?qs=sGAEpiMZZMuqBwn8WqcFUj1SFkunHY10TJ3jnDGC7E4NSjPubczP2Q%3D%3D)
+- [M5Stack C008Atom Lite](https://docs.m5stack.com/en/core/atom_lite) or [M5Stack C124 AtomS3 Lite](https://docs.m5stack.com/en/core/AtomS3%20Lite)
+  - M5Stack C008 Atom Lite on [M5Stack Store](https://shop.m5stack.com/products/atom-lite-esp32-development-kit) or [DigiKey](https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/C008/12088545)
+  - M5Stack C124 AtomS3 Lite on [M5Stack Store](https://shop.m5stack.com/products/atoms3-lite-esp32s3-dev-kit), [DigiKey](https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/c124/18070571), or [Mouser](https://www.mouser.com/ProductDetail/M5Stack/C124?qs=9vOqFld9vZUR0a60KU0AfA%3D%3D)
 
-- One cable: [digikey](https://www.digikey.com/en/products/detail/bel-inc/BC-64SS007F/11193850) or [mouser](https://www.mouser.com/ProductDetail/Bel/BC-64SS007F?qs=wnTfsH77Xs4cyAAV7TLsUQ%3D%3D), or any other similar RJ11/12 cable as long as it is 6P/6C or 6P/4C (we only need 3 wires for this but the 6 wire version is fine too).
+- [M5Stack A131 RS485 Base](https://docs.m5stack.com/en/atom/Atomic%20RS485%20Base)
 
-You can also use many other ESP32 or ESP8266 development boards with the required RS485 converter - the above is just an easy pre-wired setup that only requires you to cut, strip, and attach 3 wires to the screw terminal with no soldering required. See [these schematics](https://github.com/esphome-econet/esphome-econet/wiki/Schematics) how to DIY wire an ESP32 or ESP8266 with an RS485-TTL module.
+  - M5Stack A131 Atomic RS485 Base on [M5StackStore](https://shop.m5stack.com/products/atomic-rs485-base), [Digikey](https://www.digikey.com/en/products/detail/m5stack-technology-co-ltd/A131/21264409), or [Mouser](https://www.mouser.com/ProductDetail/M5Stack/A131?qs=Imq1NPwxi75XShTuCGBiEA%3D%3D)
+
+- One cable: [digikey](https://www.digikey.com/en/products/detail/bel-inc/BC-64SS007F/11193850) or [mouser](https://www.mouser.com/ProductDetail/Bel/BC-64SS014F?qs=wnTfsH77Xs5ze8Pu3GjdOQ%3D%3D), or any other similar RJ11/12 cable as long as it is 6P/6C or 6P/4C (we only need 3 wires for this but the 6 wire version is fine too).
+
+The above hardware will work without any configuration customization, e.g. by [installing from our website](https://esphome-econet.github.io/install/). You can also use many other ESP32 or ESP8266 development boards with the required RS485 converter - the above is just an easy pre-wired setup that only requires you to cut, strip, and attach 3 wires to the screw terminal with no soldering required. See [these schematics](https://github.com/esphome-econet/esphome-econet/wiki/Schematics) how to DIY wire an ESP32 or ESP8266 with an RS485-TTL module.
 
 ### Installation Overview
 
