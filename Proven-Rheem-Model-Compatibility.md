@@ -1,17 +1,25 @@
 Below are models with known/tested ESPHome-econet compatibiilty.
 
 ## Heat Pump Water Heaters
-* ProTerra Hybrid Electric Water Heater
-  * Professional Prestige Series
-    * Model PROPH80 T2 RH375-30
-  * Performance Platinum Series
-    * Model XE50T10H45U0
+| Type | Series | Model Number |
+|--------------|-----------|------------|
+| ProTerra Hybrid Electric Water Heater | Professional Prestige Series | PROPH80 T2 RH375-30 |
+| ProTerra Hybrid Electric Water Heater | Professional Prestige Series | PROPH50 T2 RH375-30 |
+| ProTerra Hybrid Electric Water Heater | Performance Platinum Series  | XE50T10H45U0        | 
+
 
 ## Tankless Water Heaters
-* 
+| Type | Series | Model Number |
+|--------------|-----------|------------|
+|  |   |   |
+
 
 ## Electric Tank Water Heaters
-* 
+| Type | Series | Model Number |
+|--------------|-----------|------------|
+|  |   |   |
 
 ## HVAC Units
-* 
+| Type | Series | Model Number |
+|--------------|-----------|------------|
+|  |   |   |
