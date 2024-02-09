@@ -5,13 +5,13 @@ Below are models with known/tested ESPHome-econet compatibiilty.
 |--------------|-----------|------------|------------|------------|
 | ProTerra Hybrid Electric Water Heater | Professional Prestige | PROPH80 T2 RH375-30 | NO |
 | ProTerra Hybrid Electric Water Heater | Professional Prestige | PROPH50 T2 RH375-30 | NO |
-| ProTerra Hybrid Electric Water Heater | Performance Platinum | XE50T10H45U0        |  |
+| ProTerra Hybrid Electric Water Heater | Performance Platinum | XE50T10H45U0         |    |
 
 
 ## Tankless Water Heaters
-| Type | Series | Model Number |
-|--------------|-----------|------------|
-|  |   |   |
+| Type | Series | Model Number | 12V on Pin6 | Notes |
+|--------------|-----------|------------|------------|------------|
+| LP Indoor Tankless Water Heater | Performance Platinum | ECOH180DVLP-2 | NO |  |
 
 
 ## Electric Tank Water Heaters
