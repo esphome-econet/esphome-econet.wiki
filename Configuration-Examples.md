@@ -75,3 +75,34 @@ output:
         else:
           - light.turn_off: atom_led
 ```
+
+## Zone HVAC system with furnace, zones 1,2,3, and electronic bypass
+```yaml
+substitutions:
+  zone1name: Zone 1 Name
+  zone2name: Zone 2 Name
+  zone3name: Zone 3 name
+  zone4name: Zone 4 Name
+  zone5name: Zone 5 Name
+  zone6name: Bypass
+#  wifi_module_address: "0x341"
+
+packages:
+  econet:
+    url: https://github.com/esphome-econet/esphome-econet
+    files: [
+        # for hvac zones, uncomment lines below as appropriate.  requires an econet-hvac-furnace or econet-hvac-air-handler
+      econet_hvac_furnace.yaml,
+      # econet_hvac_air_handler.yaml,
+      # econet_hvac_odu.yaml,  # Depends on econet_hvac_[furnace or air_handler].yaml
+      hvac-zone-yaml/econet_hvac_zone123status.yaml, #include if using zones 1,2, or 3
+      hvac-zone-yaml/econet_hvac_zone456status.yaml, #include if using zones 4,5, or 6
+      hvac-zone-yaml/econet_hvac_zone1.yaml,
+      hvac-zone-yaml/econet_hvac_zone2.yaml,
+      hvac-zone-yaml/econet_hvac_zone3.yaml,
+      # , hvac-zone-yaml/econet_hvac_zone3_electronicbypass.yaml,
+      # zones 4, 5, 6 not yet supported.  only zone6 as bypass is supported.  if you have these zones, please file an issue
+      hvac-zone-yaml/econet_hvac_zone6_electronicbypass.yaml
+
+
+```
