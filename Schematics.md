@@ -43,3 +43,12 @@ If you have a module with a flow control pin you need to add the following in yo
 econet:
   flow_control_pin: GPIO0
 ```
+
+Note: for ESP8266 you should wire pins GPIO4 and GPIO5 for TX and RX. All the configs in the repository are using these pins. Users have reported issues with other pins.
+
+```yaml
+substitutions:
+  tx_pin: GPIO4
+  rx_pin: GPIO5
+  platform: esp8266
+```
