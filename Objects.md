@@ -189,3 +189,58 @@ ALRESET : 0 (No)
 ALHISCLR : 0 (No)
 RESETDEV : 0 (No)
 ```
+
+
+The following was obtained from https://community.hubitat.com/t/rheem-econet-integration-maintained-by-kris-linquist/116913/30
+
+```
+{
+      "AMBIENTT": 50.82814,
+      "POWRWATT": 46.138278,
+      "SUCTIONT": 46.925575,
+      "DISCTEMP": 50.778808,
+      "I_RMSVAL": 0.184961,
+      "EVAPTEMP": 50.30442,
+      "WHTRCNFG": 1,
+      "LOHTRTMP": 112.441062,
+      "UPHTRTMP": 114.267372,
+      "VACA_NET": 0,
+      "WHTRMODE": 4,
+      "TOTALKWH": 72.767707,
+      "FAN_CTRL": 0,
+      "COMP_RLY": 0,
+      "EXACTUAL": 100,
+      "HRSLOFAN": 36.22084,
+      "HRS_COMP": 102.196487,
+      "WHTRENAB": 1,
+      "WHTRSETP": 120,
+      "HOTWATER": 100,
+      "HRSHIFAN": 66.070373,
+      "PRODDESC": "Heat Pump Water Heater          ",
+      "PRODSERN": "XXXXXXXX                      ",
+      "UNITTYPE": 4,
+      "PRODMODN": "XE80T10H+45U0                   ",
+      "SW_VERSN": "WH-HPW5-H6-01-04",
+      "SERIAL_N": [
+        "XXXXXX"
+      ],
+      "UPELSIZE": 4.5,
+      "LOELSIZE": 4.5,
+      "LSDETECT": 0,
+      "HEATCTRL": 0,
+      "SHUTOFFV": 0,
+      "SHUTOVER": 0,
+      "ANODEA2D": 42405,
+      "ANODESTS": 2,
+      "SHUTOPEN": 0,
+      "SHUTCLOS": 0,
+      "HRSUPHTR": 2.938611,
+      "HRSLOHTR": 0.002222,
+      "DRESOVER": 0,
+      "ALRMALRT": 0,
+      "ALARM_01": "                                                ",
+      "ALARM_02": "                                                ",
+      "ALARM_03": "                                                ",
+      "ALARM_04": "                                                ",
+    }
+```
