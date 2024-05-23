@@ -18,7 +18,7 @@ Below are models with known/tested ESPHome-econet compatibiilty.
 ## Electric Tank Water Heaters
 | Type | Series | Model Number |
 |--------------|-----------|------------|
-|  |   |   |
+| Gladiator | Performance Platinum | XE50T12CS55U0  |
 
 ## HVAC Units
 | Type | Series | Model Number |
