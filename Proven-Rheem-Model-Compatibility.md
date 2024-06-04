@@ -4,6 +4,7 @@ Below are models with known/tested ESPHome-econet compatibiilty.
 | Type | Series | Model Number | 12V on Pin6 | Notes |
 |--------------|-----------|------------|------------|------------|
 | ProTerra Hybrid Electric Water Heater | Professional Prestige | PROPH80 T2 RH375-30 | NO |  |
+| ProTerra Hybrid Electric Water Heater | Professional Prestige | PROPH65 T2 RH375-SO | NO |  |
 | ProTerra Hybrid Electric Water Heater | Professional Prestige | PROPH50 T2 RH375-30 | NO |  |
 | ProTerra Hybrid Electric Water Heater | Performance Platinum  | XE50T10H45U0        | NO |  |
 | ProTerra Hybrid Electric Water Heater | Performance Platinum  | XE50T12EH45U0       | YES |  |
