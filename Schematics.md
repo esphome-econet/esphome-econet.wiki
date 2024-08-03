@@ -1,5 +1,14 @@
 These schematics are based on https://github.com/syssi/esphome-solax-x1-mini#schematics and https://github.com/KlausLi/Esp-Soyosource-Controller/blob/main/BastelPlan3000_Soyosource_Controller_by_BavarianSuperGuy.png
 
+Note: for ESP8266 you should wire pins GPIO4 and GPIO5 for TX and RX. All the configs in the repository are using these pins. Users have reported issues with other pins.
+
+```yaml
+substitutions:
+  tx_pin: GPIO4
+  rx_pin: GPIO5
+  platform: esp8266
+```
+
 #### RS485-TTL module without flow control pin
 
 (This is for modules such as HW-0519)
@@ -42,13 +51,4 @@ If you have a module with a flow control pin you need to add the following in yo
 ```yaml
 econet:
   flow_control_pin: GPIO0
-```
-
-Note: for ESP8266 you should wire pins GPIO4 and GPIO5 for TX and RX. All the configs in the repository are using these pins. Users have reported issues with other pins.
-
-```yaml
-substitutions:
-  tx_pin: GPIO4
-  rx_pin: GPIO5
-  platform: esp8266
 ```
