@@ -10,12 +10,13 @@ ethernet:
   power_pin: GPIO5
 
 # Remove all things related to Wifi as the PoESP32 series does not support it
- wifi: !remove
- ap: !remove
- captive_portal: !remove
- improv_serial: !remove
+wifi: !remove
+ap: !remove
+captive_portal: !remove
+improv_serial: !remove
 
- platform: !remove wifi_signal
+sensor:
+  - id: !remove wifi_signal_sensor
 ```
 
 _Note: Remove directives require ESPHome >= 2023.12.0_
