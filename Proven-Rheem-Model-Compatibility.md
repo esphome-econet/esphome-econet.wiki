@@ -24,4 +24,5 @@ Below are models with known/tested ESPHome-econet compatibiilty.
 ## HVAC Units
 | Type | Series | Model Number |
 |--------------|-----------|------------|
-|  |   |   |
+| Furnace | Endeavor Classic |  R801V1255A24UH |
+| Heat Pump | Endeavor Prestige |  RD18AY48AJVC|
