@@ -20,6 +20,7 @@ Below are models with known/tested ESPHome-econet compatibiilty.
 | Type | Series | Model Number |
 |--------------|-----------|------------|
 | Gladiator | Performance Platinum | XE50T12CS55U0  |
+| Gladiator | Performance Platinum | XE40M12CS55U1  |
 
 ## HVAC Units
 | Type | Series | Model Number |
