@@ -27,3 +27,6 @@ Below are models with known/tested ESPHome-econet compatibiilty.
 |--------------|-----------|------------|
 | Furnace | Endeavor Classic |  R801V1255A24UH |
 | Heat Pump | Endeavor Prestige |  RD18AY48AJVC|
+| Furnace | Endeavor Classic Plus | R962V0703A17M4SCAP |
+| Air Conditioner (ODU) | Endeavor Classic Plus iM | RA16AZ |
+
