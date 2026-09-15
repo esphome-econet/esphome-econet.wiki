@@ -13,9 +13,11 @@ Installation is a three-step process:
 Before installing, you will need to create a customized yaml for your device/environment. Start with one of the starter yaml's in in the [build-yaml directory](https://github.com/esphome-econet/esphome-econet/tree/main/build-yaml) of the repo, choosing the appropriate file for your appliance and ESP hardware (choose ESP32 for the standard ATOM Lite hardware described above):
 
 - **Heatpump Water Heaters**: `econet-hpwh-*.yaml`
-- **Tankless Water Heaters**: `econet_tlwh-*.yaml`
+- **Tankless Water Heaters**: `econet-tlwh-*.yaml`
 - **Electric Tank Water Heaters**: `econet-etwh-*.yaml`
-- **HVAC Systems**: `econet_hvac-*.yaml`
+- **HVAC Systems**: `econet-hvac_furnace-*.yaml` or `econet-hvac_air_handler-*.yaml`
+
+Using the file that matches your appliance matters: each one sets the `dst_address` your appliance answers on (`0x1280` heat pump, `0x1200` electric tank, `0x1040` tankless). A communicating outdoor unit is added on top of a furnace or air handler config with the `econet_hvac_odu.yaml` package; it is not a starter file on its own.
 
 At a minimum, you will want to either [put in your own WiFi network details](https://esphome.io/components/wifi) or provide a `secrets.yaml` file with the `wifi_ssid` and `wifi_password` fields configured. An example `secret.yaml` would look like:
 

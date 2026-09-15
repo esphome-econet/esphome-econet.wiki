@@ -2,6 +2,8 @@
 
 To run this package you will need an RS485 interface, an ESP32 microcontroller board, and an RJ11/12 cable. While there are many options, the project has been largely developed and tested using units from M5stack. These can be purchased directly from M5Stack's store, or from popular sites like DigiKey and Mouser.
 
+The recommended combination is the [M5Stack C124 AtomS3 Lite](https://shop.m5stack.com/products/atoms3-lite-esp32s3-dev-kit) with the [M5Stack A131 ATOMIC RS485 Base](https://shop.m5stack.com/products/atomic-rs485-base). They stack together into one unit and need no change to the default pin configuration. The K045 kit referenced in older guides was the same hardware, but M5Stack has marked it end-of-life.
+
 - See [Proven ESP Hardware](https://github.com/esphome-econet/esphome-econet/wiki/Proven-ESP-Hardware)
 - One cable: [digikey](https://www.digikey.com/en/products/detail/bel-inc/BC-64SS007F/11193850) or [mouser](https://www.mouser.com/ProductDetail/Bel/BC-64SS014F?qs=wnTfsH77Xs5ze8Pu3GjdOQ%3D%3D), or any other similar RJ11/12 cable as long as it is 6P/6C or 6P/4C (we only need 3 wires for this but the 6 wire version is fine too).
 
