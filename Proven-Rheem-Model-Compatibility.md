@@ -11,6 +11,7 @@ Below are models with known/tested ESPHome-econet compatibiilty.
 | Professional Ultra Hybrid Electric Water Heater | Professional Ultra | PROUH80 T2 RU350 D | YES |  |
 | ProTerra Hybrid Electric Water Heater | Performance Platinum  | XE65T10HS45U1       | NO |  |
 | ProTerra Hybrid Electric Water Heater | Performance Platinum  | XE50T10H45U1        | NO |  |
+| ProTerra Hybrid Electric Water Heater | Performance Platinum  | XE65T10H45U1        | NO |  |
 
 
 ## Tankless Water Heaters
