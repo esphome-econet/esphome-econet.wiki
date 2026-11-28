@@ -1,6 +1,23 @@
-If you don't have an electrical outlet nearby to power the ESP board, none of the pins of the RJ12 port provide power, but you can get power from the water heater control board.
+## Option 1: Check RJ12 Pin 6 First (No Disassembly Required on Select Models)
 
-If you have M5Stack A131 RS485 Base you can power via the 12V test pad on the control board. If you have ESP32 or ESP8266 and a generic RS485 converter you can power via the 3.3V test pad.
+Most newer Rheem water heaters do **not** provide power on the RJ12 diagnostics port, **but several older/select models do provide +12V DC on Pin 6** (for example `PROPH50 T2 RH245`, `PRO H50 T2 RH245 BM`, `XE50T12EH45U0`, `PROUH80 T2 RU350 D`, and RJ45-equipped `HB50ES` — see [Proven Rheem Model Compatibility](https://github.com/esphome-econet/esphome-econet/wiki/Proven-Rheem-Model-Compatibility)).
+
+1. Set up and verify RS485 communication using **USB-C power only** first.
+2. With a 6-pin (6P6C) RJ12 cable or male RJ12 screw-terminal breakout, **measure DC voltage between Pin 6 (+) and Pin 5 (GND) with a multimeter** before connecting anything (standard phone cords swap Pin 1 and Pin 6 between ends—never guess by color).
+3. If ~12V DC is present, wire Pin 6 to `DC 12V` on an M5Stack A131 ATOMIC RS485 Base (which steps 12V down to 5V for the ATOM) or to a buck converter for DIY boards, and **unplug USB-C**. Do not supply USB-C and 12V simultaneously when testing or flashing.
+
+## Option 2: Non-Soldering Internal Connectors & PoE (Reported by Users in Discussion #118)
+
+If Pin 6 has no 12V and you don't want to solder to the control board:
+
+- **PoE + Isolated RS485:** Use an M5Stack PoE ESP32 board (e.g. PoESP32 or Atomic PoE Base) with an isolated RS485 unit — see [Configuration Examples](https://github.com/esphome-econet/esphome-econet/wiki/Configuration-Examples#use-ethernetpoe-instead-of-wi-fi).
+- **Internal headers (varies by PCB revision — always verify with a multimeter first!):** Users in [Discussion #118](https://github.com/esphome-econet/esphome-econet/discussions/118) have tapped power with a Dupont connector from the unused 4th pin of the GRID connector (~11–13V on some newer HPWHs like `XE65T10H45U1` / `XE50T10HS45U1`), `J30` (5V on some hybrid models), or pin 1 of `J10` (~12–13V on some electric tank boards).
+
+## Option 3: Soldering to Control Board Test Pads
+
+If your model has no 12V on Pin 6 and no nearby wall outlet, you can tap power from test pads on the water heater control board.
+
+If you have an M5Stack A131 RS485 Base you can power via the 12V test pad on the control board. If you have an ESP32 or ESP8266 and a generic RS485 converter you can power via the 3.3V test pad.
 
 Thanks to elmoret at
 https://discord.com/channels/1148015790038188073/1148327349620838511/1162186716635988009 for the following:
