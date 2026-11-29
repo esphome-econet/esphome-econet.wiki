@@ -34,6 +34,8 @@ wifi_ssid: "your ssid"
 wifi_password: "your password"
 ```
 
+Note that `econet_base.yaml` sets `power_save_mode: none` under `wifi:` to disable ESP32 Wi-Fi modem-sleep for better responsiveness and reliability on mains-powered installs. If you want ESPHome's default ESP32 modem-sleep instead (to minimize idle current draw or heat), set `power_save_mode: light` in your `wifi:` block.
+
 If you are using other hardware (for example M5Stack Tail485, a generic ESP32 devkit, or an RS485 module with a `DE`/`RE`/`EN` flow control pin), update `tx_pin`, `rx_pin`, and `flow_control_pin` according to [Proven ESP Hardware](https://github.com/esphome-econet/esphome-econet/wiki/Proven-ESP-Hardware) and [Schematics](https://github.com/esphome-econet/esphome-econet/wiki/Schematics).
 
 ### Step 2: Compiling and Uploading esphome-econet to Your Device

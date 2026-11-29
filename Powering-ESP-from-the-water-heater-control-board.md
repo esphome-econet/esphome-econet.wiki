@@ -19,6 +19,8 @@ If your model has no 12V on Pin 6 and no nearby wall outlet, you can tap power f
 
 If you have an M5Stack A131 RS485 Base you can power via the 12V test pad on the control board. If you have an ESP32 or ESP8266 and a generic RS485 converter you can power via the 3.3V test pad.
 
+*Note:* `econet_base.yaml` sets `wifi.power_save_mode: none` by default for Wi-Fi stability (~50–60 mA higher average idle current on ESP32 than `light` modem-sleep, with the same peak TX current). If you are tapping a 3.3V test pad and want to minimize continuous load or heat on the board's regulator, you can re-enable modem-sleep by adding `power_save_mode: light` under `wifi:`.
+
 Thanks to elmoret at
 https://discord.com/channels/1148015790038188073/1148327349620838511/1162186716635988009 for the following:
 

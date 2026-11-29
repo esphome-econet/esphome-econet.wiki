@@ -62,6 +62,21 @@ sensor:
 
 Expected when the log level is more granular than `WARN`, or when the appliance answers many datapoints with `UNSUPPORTED`. Harmless.
 
+## Intermittent Wi-Fi dropouts, ping loss, or slow commands (ESP32)
+
+ESPHome defaults ESP32-class chips (ESP32, ESP32-C3, ESP32-S3) to `power_save_mode: light` (modem-sleep), which can cause heavy ping loss, sluggish Home Assistant commands, failed OTA updates, or intermittent unavailability on some access points (for example MediaTek-based UniFi APs) even when `WiFi Signal Strength` looks strong and the device still shows as connected.
+
+`econet_base.yaml` disables modem-sleep by default (`power_save_mode: none`), so rebuilding from `main` (or flashing a release after v3.8.6) fixes this automatically. If you are on an older firmware release or pinned ref, add it explicitly to your `wifi:` block:
+
+```yaml
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+```
+
+If you specifically want to re-enable modem-sleep to reduce idle current draw or heat (for example on a 3.3V control-board tap or off-grid setup), override it with `power_save_mode: light` under `wifi:`. For other Wi-Fi stability issues (such as `fast_connect` or static IP), see the [ESPHome Wi-Fi troubleshooting FAQ](https://esphome.io/guides/faq/#my-node-keeps-reconnecting-randomly).
+
 ## The device restarted into safe mode
 
 ESPHome's boot loop protection. It triggers when a device is restarted several times in quick succession. Leave it alone for a few minutes and it will boot normally.
