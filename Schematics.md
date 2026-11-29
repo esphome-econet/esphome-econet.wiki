@@ -17,14 +17,15 @@ These schematics are based on https://github.com/syssi/esphome-solax-x1-mini#sch
 (This is for auto-direction modules such as HW-0519)
 
 ```text
-             RS485                        UART
-  ┌─────┐              ┌─────────────┐           ┌─────────────────┐
-  │     │              │          GND│<--------->│GND              │
-┌-┘   3 │<-----B- ---->│  RS485   RXD│<--------->│RX    ESP32/     │
-|     4 │<---- A+ ---->│  to TTL  TXD│<--------->│TX    ESP8266    │
-└-┐   5 │<--- GND ---->│  module  VCC│<--------->│3.3V          VCC│<--
-  │     │              │             │           │              GND│<--
-  └─────┘              └─────────────┘           └─────────────────┘
+    RJ11/RJ12                RS485                        UART
+  (see pinout)
+  ┌──────────┐          ┌─────────────┐           ┌─────────────────┐
+  │          │          │          GND│<--------->│GND              │
+  │   Pin 3  │<--- B -->│  RS485   RXD│<--------->│RX    ESP32/     │
+  │   Pin 4  │<--- A -->│  to TTL  TXD│<--------->│TX    ESP8266    │
+  │   Pin 5  │<-- GND ->│  module  VCC│<--------->│3.3V          VCC│<--
+  │          │          │             │           │              GND│<--
+  └──────────┘          └─────────────┘           └─────────────────┘
 ```
 
 Note: for some RS485-TTL modules (such as MAX13487 or other boards whose `TXD`/`RXD` labels follow UART convention rather than silkscreen pass-through), you need to cross `ESP TX <-> Module RXD` and `ESP RX <-> Module TXD`; see wiring with photos [here](https://github.com/esphome-econet/esphome-econet/issues/130).
@@ -34,16 +35,17 @@ Note: for some RS485-TTL modules (such as MAX13487 or other boards whose `TXD`/`
 (This is for modules such as MAX485, SP3485, ISO3088, or boards with an `EN` direction-enable pin)
 
 ```text
-             RS485                        UART
-  ┌─────┐              ┌─────────────┐           ┌─────────────────┐
-  │     │              │           DI│<--------->│TX               │
-┌-┘   3 │<-----B- ---->│  RS485    DE│<--┐       │         ESP32/  │
-|     4 │<---- A+ ---->│  to TTL   RE│<--┴------>│GPIO16   ESP8266 │
-└-┐   5 │<--- GND ---->│  module   RO│<--------->│RX               │
-  │     │              │             │           │                 │
-  └─────┘              │          VCC│<--------->│3.3V          VCC│<--
-                       │          GND│<--------->│GND           GND│<--
-                       └─────────────┘           └─────────────────┘
+    RJ11/RJ12                RS485                        UART
+  (see pinout)
+  ┌──────────┐          ┌─────────────┐           ┌─────────────────┐
+  │          │          │           DI│<--------->│TX               │
+  │   Pin 3  │<--- B -->│  RS485    DE│<--┐       │         ESP32/  │
+  │   Pin 4  │<--- A -->│  to TTL   RE│<--┴------>│GPIO16   ESP8266 │
+  │   Pin 5  │<-- GND ->│  module   RO│<--------->│RX               │
+  │          │          │             │           │                 │
+  └──────────┘          │          VCC│<--------->│3.3V          VCC│<--
+                        │          GND│<--------->│GND           GND│<--
+                        └─────────────┘           └─────────────────┘
 ```
 
 Please make sure to power 3.3V-compatible RS485 modules with 3.3V so the TTL logic levels match the ESP (some 5V-only transceivers like MAX13487 require 5V VCC and level shifting if needed).
