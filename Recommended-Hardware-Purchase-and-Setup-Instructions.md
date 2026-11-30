@@ -28,11 +28,11 @@ Three wires from the appliance's RJ11/RJ12 port (`Pin 3`, `Pin 4`, `Pin 5`) atta
 1. **Standard flat telephone cords are rollover (reverse-wired) cables:** wire colors flip completely between the two plugs (`1↔6`, `2↔5`, `3↔4`).
 2. **M5Stack A131 terminal sticker colors do not match wire colors:** on the A131 label, `B` is blue, `A` is **green**, `DC 12V` is **red**, and `G` is grey. Do not match a green wire to the green `A` label or a red wire to the red `DC 12V` label.
 
-Hold the plug that goes into the appliance with the **gold contacts facing you, the locking clip on the back, and the cable/terminals pointing down**. Pins are numbered **1 to 6 from left to right**:
+Hold the cable (the end that will plug into the appliance) with the **plug pointing up, gold contacts facing you, and locking clip on the back**. Pins are numbered **1 to 6 from left to right**:
 
 ![RJ12 6P6C Pinout and RS485 Wiring](https://raw.githubusercontent.com/wiki/esphome-econet/esphome-econet/images/rj12-pinout.png)
 
-| RJ12 Pin (left to right, contacts facing you, clip on back, cable down) | RS485 Terminal | Common End 1 Color | Common End 2 Color | Notes |
+| RJ12 Pin (left to right, plug pointing up, contacts facing you, clip on back) | RS485 Terminal | Common End 1 Color | Common End 2 Color | Notes |
 | :---: | :---: | :---: | :---: | :--- |
 | 1 | *(unused)* | Blue | White | Not connected |
 | 2 | *(unused)* | Yellow | Black | Not connected |
