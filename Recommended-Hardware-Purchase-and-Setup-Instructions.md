@@ -34,12 +34,17 @@ Hold the cable (the end that will plug into the appliance) with the **plug point
 
 | RJ12 Pin (left to right, plug pointing up, contacts facing you, clip on back) | RS485 Terminal | Common End 1 Color | Common End 2 Color | Notes |
 | :---: | :---: | :---: | :---: | :--- |
-| 1 | *(unused)* | Blue | White | Not connected |
-| 2 | *(unused)* | Yellow | Black | Not connected |
-| **3** | **B** (`D-`) | Green | Red | Data B |
-| **4** | **A** (`D+`) | Red | Green | Data A |
-| **5** | **G** (`GND`) | Black | Yellow | Common ground |
+| 1 | `GND` *(optional / unused)* | Blue | White | Power ground on some models/modules; not needed for standard USB-powered setup |
+| 2 | `S-GND` *(fallback)* | Yellow | Black | RS-485 signal ground via 100 Ω 1/2W resistor (used instead of Pin 5 on modules like the SmartTec EcoNet Translator). **Signal reference only — never use as a 12V power return.** |
+| **3** | **B** (`D-`) | Green | Red | Data `D-` (`B` on M5Stack A131 / MAX485 / SP3485) |
+| **4** | **A** (`D+`) | Red | Green | Data `D+` (`A` on M5Stack A131 / MAX485 / SP3485) |
+| **5** | **G** (`GND`) | Black | Yellow | Common ground (if unconnected on your appliance/translator, use Pin 2 for signal ground while powered via USB-C) |
 | 6 | **DC 12V** *(optional)* | White | Blue | Leave empty during initial setup (see below) |
+
+**Two hardware notes for non-standard adapters or translator modules:**
+
+- **`A`/`B` vs. `D+`/`D-` polarity:** RS-485 `A`/`B` labels vary by vendor. M5Stack A131 and most MAX485/SP3485 hobbyist boards use `A = D+` and `B = D-`, while strict TIA-485 / Modbus-spec adapters label the reverse (`A = D-`, `B = D+`). When using a non-M5Stack adapter, match by **`D+` (Pin 4)** and **`D-` (Pin 3)** if labeled (swapping A and B is safe to test).
+- **SmartTec EcoNet Translator modules (e.g., tankless water heaters):** These modules only populate Pins 2, 3, and 4 on their RJ11/RJ12 jacks—Pin 5 is unconnected, and Pin 2 provides a 100 Ω 1/2W current-limited RS-485 signal ground (TIA/EIA-485-A style). Connect **Pin 2 -> `G`** for signal reference while powering the ESP via USB-C, and **never** use Pin 2 as a 12V power return ground. Both RJ11/RJ12 jacks on the translator module share `D+`/`D-` with independent 100 Ω signal grounds and are interchangeable.
 
 How to apply the table depending on your cable/adapter:
 

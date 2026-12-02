@@ -4,7 +4,7 @@ Most newer Rheem water heaters do **not** provide power on the RJ12 diagnostics 
 
 1. Set up and verify RS485 communication using **USB-C power only** first.
 2. With a 6-pin (6P6C) RJ12 cable or male RJ12 screw-terminal breakout, **measure DC voltage between Pin 6 (+) and Pin 5 (GND) with a multimeter** before connecting anything (standard phone cords swap Pin 1 and Pin 6 between ends—never guess by color).
-3. If ~12V DC is present, wire Pin 6 to `DC 12V` on an M5Stack A131 ATOMIC RS485 Base (which steps 12V down to 5V for the ATOM) or to a buck converter for DIY boards, and **unplug USB-C**. Do not supply USB-C and 12V simultaneously when testing or flashing.
+3. If ~12V DC is present, wire Pin 6 to `DC 12V` on an M5Stack A131 ATOMIC RS485 Base (which steps 12V down to 5V for the ATOM) or to a buck converter for DIY boards, and **unplug USB-C**. Do not supply USB-C and 12V simultaneously when testing or flashing. Always use a true power ground (**Pin 5**, **Pin 1**, or control-board GND) for the 12V return—**never Pin 2 (`S-GND`)**, which goes through a 100 Ω 1/2W resistor on some modules.
 
 ## Option 2: Non-Soldering Internal Connectors & PoE (Reported by Users in Discussion #118)
 

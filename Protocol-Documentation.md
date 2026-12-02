@@ -83,3 +83,23 @@ To write 72.0:
 **Enum (e.g., Mode):**
 To report "Heating" (Enum ID 1):
 Wire Payload: `0x01` (ID) + `0x07` (Length of "Heating") + `H e a t i n g`.
+
+## Physical Layer & RJ12 Electrical Reference
+
+- **Serial framing:** 38400 baud, 8 data bits, no parity, 1 stop bit (8N1), half-duplex RS-485.
+- **`A`/`B` polarity convention:** EcoNet Pin 4 is `D+` (idle high) and Pin 3 is `D-` (idle low). M5Stack A131 and most MAX485/SP3485 transceiver boards label `A = D+` and `B = D-`, whereas strict TIA/EIA-485-A and Modbus-over-Serial-Line (Section 3.3.2) adapters label `A = D-` and `B = D+`. Always match by `D+` (`Pin 4`) and `D-` (`Pin 3`) when using other hardware.
+
+### Observed 6P6C RJ12 Pinout (EcoNet WiFi Module & SmartTec Translator)
+
+Pins are numbered 1 to 6 left to right when holding the cable with the plug pointing up, gold contacts facing you, and locking clip on the back:
+
+| Pin | Function | Electrical Notes (observed on EcoNet WiFi module / SmartTec Translator) |
+| :---: | :--- | :--- |
+| 1 | `GND` | Power ground (populated on EcoNet WiFi module; not connected on SmartTec Translator) |
+| 2 | `S-GND` | RS-485 signal ground tied to local GND via a 100 Ω 1/2W resistor (per TIA/EIA-485-A to limit ground-loop current while staying within ±7V common-mode range). **Signal reference only—never use as a power return path.** |
+| 3 | `D-` | RS-485 inverting data line (`B` on M5Stack A131 / MAX485 / SP3485); pulled down to GND via 4.87 kΩ fail-safe bias resistor on EcoNet WiFi module |
+| 4 | `D+` | RS-485 non-inverting data line (`A` on M5Stack A131 / MAX485 / SP3485); pulled up to internal 5V via 4.87 kΩ fail-safe bias resistor on EcoNet WiFi module |
+| 5 | `GND` | Common ground on most EcoNet appliance jacks and the EcoNet WiFi module (not connected on SmartTec Translator modules) |
+| 6 | `+12V` | Optional 12V DC supply on select appliance models (diode-OR'd with external DC power input inside the EcoNet WiFi module) |
+
+On the **SmartTec EcoNet Translator** module (used on some tankless water heaters), only Pins 2, 3, and 4 are populated on its two RJ11/RJ12 jacks; both jacks share `D+`/`D-` with independent 100 Ω signal grounds on Pin 2, making the two jacks interchangeable.
