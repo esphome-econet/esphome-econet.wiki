@@ -7,6 +7,7 @@ Below are models with known/tested ESPHome-econet compatibiilty.
 | ProTerra Hybrid Electric Water Heater | Professional Prestige | PROPH80 T2 RH400-30 | NO |  |
 | ProTerra Hybrid Electric Water Heater | Professional Prestige | PROPH65 T2 RH375-SO | NO |  |
 | ProTerra Hybrid Electric Water Heater | Professional Prestige | PROPH50 T2 RH375-30 | NO |  |
+| ProTerra Hybrid Electric Water Heater | Professional Prestige | CPROPH50 T2 RH400-SO | NO |  |
 | Hybrid Electric Water Heater | Professional Prestige | PROPH50 T2 RH245 / PRO H50 T2 RH245 BM | YES | Bus address `0x1000` (auto-discovered); may require a 120-ohm resistor across A and B on M5Stack A131 |
 | ProTerra Hybrid Electric Water Heater | Performance Platinum  | XE50T10H45U0        | NO |  |
 | ProTerra Hybrid Electric Water Heater | Performance Platinum  | XE50T12EH45U0       | YES |  |
