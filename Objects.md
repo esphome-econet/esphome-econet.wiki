@@ -398,6 +398,7 @@ The following additional objects were obtained by decoding the internal object d
 
 | Datapoint | Type | Example Value | Access & Description |
 | --- | --- | --- | --- |
+| `DST_DONE` | `ENUM_TEXT` | `0 (No)` | RO — Daylight Saving Time Changed (`0:No`, `1:Yes`) |
 | `DST_ENAB` | `ENUM_TEXT` | `1 (Yes)` | RW — Daylight Saving Time Enabled (`0:No`, `1:Yes`) |
 | `HAVETIME` | `ENUM_TEXT` | `0 (No)` | RW — Received Time and Date (`0:No`, `1:Yes`) |
 | `IRTCDAYS` | `FLOAT` | `8` | Internal RTC Day |
@@ -412,10 +413,16 @@ The following additional objects were obtained by decoding the internal object d
 
 | Datapoint | Type | Example Value | Access & Description |
 | --- | --- | --- | --- |
+| `CTADURAT` | `FLOAT` | `0` | CTA-2045 Event Duration |
+| `CTAOVRRD` | `ENUM_TEXT` | `0 (FALSE)` | CTA-2045 Event Override (`0:FALSE`, `1:TRUE`) |
 | `CTA_MODE` | `ENUM_TEXT` | `0 (Normal)` | CTA-2045 Mode |
 | `CTA_STAT` | `ENUM_TEXT` | `5 (End Event)` | CTA-2045 Status |
 | `DRESJA13` | `FLOAT` | `0` | JA13 Demand Response Event Status |
+| `DRESOVER` | `ENUM_TEXT` | `0 (FALSE)` | Demand Response Override (`0:FALSE`, `1:TRUE`) |
+| `ENGYCURR` | `FLOAT` | `12052` | RO — Stored Thermal Energy (Wh) |
+| `ENGYTOTL` | `FLOAT` | `13732` | RO — Total Thermal Energy Capacity (Wh) |
 | `TOUSCHED` | `ENUM_TEXT` | `1 (A)` | RW — Active Company TOU Schedule (`0:Off`, `1:A`, `2:B`, `3:C`, `4:D`, `5:E`) |
+| `VACAPREV` | `ENUM_TEXT` | `2 (Heat Pump)` | Previous Water Heater Mode before Vacation |
 
 ### Alarms & Alarm History
 
@@ -430,6 +437,7 @@ The following additional objects were obtained by decoding the internal object d
 | Datapoint | Type | Example Value | Access & Description |
 | --- | --- | --- | --- |
 | `ALRMBEEP` | `ENUM_TEXT` | `1 (Yes)` | RW — Beep on alarm (`0:No`, `1:Yes`) |
+| `CNDLEAKR` | `FLOAT` | `9999999` | RO — Condensate / Leak Sensor Resistance (Ω; `9999999` = dry / open circuit) |
 | `DEBUG` | `ENUM_TEXT` | `0 (No)` | RW — Access to low-level data (`0:No`, `1:Yes`) |
 | `DEFAULTW` | `ENUM_TEXT` | `0 (No)` | RW — Restore Wi-Fi module program defaults (`0:No`, `1:Yes`). Resets the Wi-Fi module's EEPROM (including `CN*` Wi-Fi credentials), unlike `DEFAULTS` which targets the water heater controller. |
 | `DISPUNIT` | `ENUM_TEXT` | `0 (Fahrenheit)` | RW — Display temperature unit (`0:Fahrenheit`, `1:Celsius`) |
@@ -437,6 +445,10 @@ The following additional objects were obtained by decoding the internal object d
 | `LIMITOVR` | `ENUM_TEXT` | `0 (No)` | RW — Limit constrain override (`0:No`, `1:Yes`) |
 | `POINTNUM` | `FLOAT` | `659` | RO — Point Directory Size (total objects in MCU directory) |
 | `SCRNLOCK` | `ENUM_TEXT` | `0 (No)` | RW — Display screen lock (`0:No`, `1:Yes`) |
+
+#### Leak Detection & Shut-Off Valve Notes (Gen 5 HPWH vs. Aurora)
+
+On Gen 5 HPWH (`WH-HPW5-*`), six leak/valve objects exist: `CNDLEAKR` (leak sensor resistance in Ω, `9999999` when dry/uninstalled), `LSDETECT`, `SHUTOFFV`, `SHUTOVER`, `SHUTOPEN`, and `SHUTCLOS` (all `ENUM_TEXT` `0:No` / `1:Yes`). On units without LeakGuard/shut-off hardware, all five booleans read `0 (No)`. On LeakGuard-equipped units, community testing indicates `LSDETECT` and `SHUTOFFV` reflect hardware presence/configuration rather than live leak or valve position, and direct writes to `SHUTOPEN`/`SHUTCLOS` can trigger valve fault alarms; do **not** write them blindly. Newer Aurora (`WH-AURO-*`) firmware uses a different object set (`LEAK_DET`, `LEAKSHUT`, `LSOPTINS`, `SHUTCNFG`, `SHUTSTAT`) that returns `UNSUPPORTED` on Gen 5 HPWH.
 
 The following list was obtained by decompiling https://play.google.com/store/apps/details?id=com.rheem.contractor looking at `com.rheem.bluetooth.data.model.communication.ObjectCommand` and tested on a HPWH:
 
@@ -707,7 +719,7 @@ The tables below were decoded directly from the Rheem EcoNet Smart Thermostat fi
 | `FAIRHADJ` | `ENUM` | RW | Hi Heat Airflow Adjust | `0:Lowest Airflow`, `1:Lower Airflow`, `2:None`, `3:Higher Airflow`, `4:Highest Airflow` |
 | `FAIRLADJ` | `ENUM` | RW | Lo Heat Airflow Adjust | `0:Lowest Airflow`, `1:Lower Airflow`, `2:None`, `3:Higher Airflow`, `4:Highest Airflow` |
 | `FURNGFAN` | `ENUM` | RW | G Input Fan Control | `0:Off`, `1:Low`, `2:Medium Lo`, `3:Medium`, `4:Medium Hi`, `5:High` |
-| `FURNBLOD` | `ENUM_NUM` | RW | Furnace Blower Off Delay |  |
+| `FURNBLOD` | `ENUM_NUM` | RW | Furnace Blower Off Delay (s) | `90..180` (step `30`) |
 | `FDORIENT` | `ENUM` | RW | LED Display Orientation | `0:Upflow`, `1:Downflow` |
 | `F_ACTCFM` | `FLOAT` | RW | Furn/Airh Actual CFM | `0..2500` |
 | `F_ACTRPM` | `FLOAT` | RW | Furnace: Current RPM | `0..2500` |
