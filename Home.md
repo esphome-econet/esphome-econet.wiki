@@ -21,3 +21,4 @@ Welcome to the esphome-econet wiki!
 * [Protocol Documentation](https://github.com/esphome-econet/esphome-econet/wiki/Protocol-Documentation)
 * [HVAC Protocol](https://github.com/esphome-econet/esphome-econet/wiki/HVAC-Protocol)
 * [Objects](https://github.com/esphome-econet/esphome-econet/wiki/Objects)
+* [Thermostat Objects](https://github.com/esphome-econet/esphome-econet/wiki/Thermostat-Objects)
